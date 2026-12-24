@@ -1,0 +1,8 @@
+node_modules/
+
+# Private, never upload
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.env*
+*profile*.json

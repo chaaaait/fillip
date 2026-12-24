@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --ink: #1c1c1e;
+      --muted: #6b6b70;
+      --line: #dcdce0;
+      --accent: #1d3bd1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 14px;
+      font: 13px/1.45 system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+    }
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    #page { margin: 0 0 12px; }
+    #site { font-weight: 600; overflow-wrap: anywhere; }
+    #details:not(:empty) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      background: #f2f3f8;
+    }
+    #details label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    #details input { margin: 0; accent-color: var(--accent); }
+    #details span { flex-basis: 100%; font-size: 11px; color: var(--muted); }
+    #missing { margin-top: 6px; font-size: 11px; color: var(--muted); }
+    #warning:not(:empty) { margin-top: 8px; font-size: 12px; color: #b3261e; }
+    button {
+      width: 100%;
+      font: inherit;
+      padding: 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    button:disabled { opacity: 0.45; cursor: default; }
+    #fill {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+    #overwrite { margin-top: 6px; }
+    #editProfile, #openFrame { font-size: 12px; padding: 6px; }
+    #editProfile { margin-top: 10px; }
+    #frame { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+    #openFrame { margin-top: 6px; }
+    #status {
+      margin-top: 10px;
+      min-height: 16px;
+      font-size: 12px;
+    }
+    .ok { color: #1a7f37; }
+    .warn { color: #9a6700; }
+    .err { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/fillip.svg" width="22" height="22" alt="">Fillip</h1>
+
+  <div id="page">
+    <span id="site"></span> <span id="asks">Looking at the page…</span>
+    <div id="details"></div>
+    <div id="missing"></div>
+    <div id="warning"></div>
+  </div>
+
+  <button id="fill" disabled>Fill this page</button>
+  <button id="overwrite" disabled>Fill, replacing existing text</button>
+  <div id="status" role="status"></div>
+
+  <div id="frame" hidden>
+    Is the form in the part from <b id="frameSite"></b>? Fillip can't see into it.
+    <button id="openFrame">Open that part in a new tab</button>
+  </div>
+
+  <button id="editProfile">Edit profile</button>
+
+  <script src="profile.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

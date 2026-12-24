@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Fillip: your profile</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <style>
+    :root {
+      --ink: #1c1c1e;
+      --muted: #6b6b70;
+      --line: #dcdce0;
+      --accent: #1d3bd1;
+      --flag: #9a6700;
+      --flagbg: #fff8e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 24px 64px;
+      font: 14px/1.5 system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      max-width: 620px;
+    }
+    h1 { font-size: 19px; margin: 0 0 4px; }
+    p.lede { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field.wide { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+    }
+    input:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .needed input, .needed textarea { background: var(--flagbg); border-color: #e8d9a8; }
+    .bar {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 12px 0 0;
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button {
+      font: inherit;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .plain { background: #fff; border-color: var(--line); color: var(--ink); }
+    #saved { font-size: 12px; color: #1a7f37; }
+    #saved.err { color: #b3261e; }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 60ch;
+    }
+  </style>
+</head>
+<!-- Chrome's online spell check and writing help would send what is typed here to
+     a server, and its translator the page. All three stay off. -->
+<body spellcheck="false" writingsuggestions="false">
+  <h1>Your profile</h1>
+  <p class="lede">
+    Saved on this device only. Highlighted boxes are still empty. Fill in the
+    ones you need, then press Save profile.
+  </p>
+
+  <div id="form"></div>
+
+  <h2>Backup</h2>
+  <p class="note">
+    Export saves your details as a file, and Import loads them back, here or on
+    another computer. The file has no password on it: anyone who opens it can read
+    your details.
+  </p>
+
+  <div class="bar">
+    <button id="save">Save profile</button>
+    <button id="import" class="plain">Import</button>
+    <button id="export" class="plain">Export</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <span id="saved" role="status"></span>
+  </div>
+
+  <script src="profile.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
