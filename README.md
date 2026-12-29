@@ -2,16 +2,29 @@
 
 # Fillip
 
-Fillip is a Chrome extension that fills in web forms for you. Save your details once, open a form, and press a button.
+**Fillip fills in web forms for you, and your details stay on your own computer.**
+
+It is a Chrome extension. Save your details once, open a form, and press a button.
 
 It is made for the forms students fill in again and again: Google Forms, Microsoft Forms and company application pages. It was built with VIT students in mind, but works for any college.
 
+## Your details stay on your computer
+
+This is the main reason Fillip exists: to fill in forms without handing your details to a company that stores them.
+
+- **Stored locally.** Chrome keeps your details on your computer. There is no account and no server, and they are not synced.
+- **Never sent by Fillip.** It has no code that goes online, and Chrome blocks its pages from connecting. There is no tracking, and the people who make Fillip can't see your details.
+- **You choose what a form gets.** Fillip first lists which of your details a page asks for. Untick what it shouldn't get.
+- **It waits for you.** Fillip can't see a page until you press its icon there, and it never submits a form.
+- **You can check all this.** The code is here to read, and [a test](tests/test-safety.js) searches every file of the extension for ways to connect.
+
+Two limits: a website can read the boxes once they are filled, just as if you had typed in them. And your saved details have no password, so don't use Fillip on a shared computer. [PRIVACY.md](PRIVACY.md) has the full story.
+
+## What it looks like
+
 ![A sample internship form with 7 answers filled in. The Fillip popup beside it lists the 7 details that the form asked for, each with a tick, and says "Filled 7 boxes. Read them before you submit." The question "Why do you want to join us?" is still empty.](docs/fill.png)
 
-- **Copes with typos.** Labels like "Emial", "Phne number" and "Univercity" still match.
-- **Shows you first.** Fillip lists which of your details a page asks for. Untick what it shouldn't get.
-- **Keeps your details on your computer.** No account, no server, no tracking, and no code that goes online. See [PRIVACY.md](PRIVACY.md).
-- **Waits for you.** It can't see a page until you press its icon there, and it never submits a form.
+Fillip copes with typos: labels like "Emial", "Phne number" and "Univercity" still match.
 
 > [!IMPORTANT]
 > Fillip can get answers wrong. Read every answer before you submit. See [Known problems](#known-problems).
