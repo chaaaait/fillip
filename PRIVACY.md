@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 24 December 2026, for Fillip 3.0.
+Last updated 29 December 2026, for Fillip 3.0.
 
 **In short:** your details stay in Chrome on your own computer. A website gets a detail only when you press a fill button, and only if you left it ticked. Fillip has no account, no server and no tracking. The people who make it can't see anything you type.
 
@@ -53,3 +53,5 @@ You can check this yourself. The block is `connect-src 'none'` in [`manifest.jso
 ## Questions
 
 [Open an issue](../../issues). Issues are public, so leave out your personal details.
+
+If you find a way to get at someone's details, [report it privately](../../security/advisories/new) instead. Only the people who make Fillip can read that.
